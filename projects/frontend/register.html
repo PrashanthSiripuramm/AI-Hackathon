@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Registration | Innovate AI Hackathon</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="/static/index.html" class="logo-container">
+      <div class="logo-badge">AI</div>
+      <span class="logo-text">INNOVATE<span class="gradient-text">AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/static/index.html" class="nav-link">Home</a></li>
+      <li><a href="/static/rules.html" class="nav-link">Rules & Regulations</a></li>
+      <li><a href="/static/register.html" class="nav-link active">Registration</a></li>
+      <li><a href="/static/admin.html" class="nav-link" style="color:var(--text-highlight);">Admin Login</a></li>
+    </ul>
+    <a href="/static/register.html" class="btn btn-primary">Register Team</a>
+  </nav>
+
+  <div class="container" style="max-width: 850px; padding-top: 3rem; padding-bottom: 5rem;">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <h1 class="hero-title" style="font-size:2.5rem;">Team <span class="gradient-text">Registration</span></h1>
+      <p style="color:var(--text-muted);">
+        Rulebook Section 2.2 Requirement: Teams must have between <strong>2 and 4 members</strong>. Minimum age 17.
+      </p>
+    </div>
+
+    <!-- Error Alert Box -->
+    <div id="errorAlert" class="glass-panel" style="display:none; padding:1rem; border-color:#ef4444; background:rgba(239,68,68,0.1); color:#fca5a5; margin-bottom:1.5rem; border-radius:var(--radius-sm);"></div>
+
+    <form id="registrationForm" class="glass-panel" style="padding: 2.5rem;">
+      
+      <!-- Team Info Header -->
+      <h3 style="margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">1. Team Information</h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+        <div class="form-group">
+          <label class="form-label" for="teamName">Team Name *</label>
+          <input type="text" id="teamName" class="form-input" placeholder="e.g. Neural Nexus" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="trackSelect">Chosen Track *</label>
+          <select id="trackSelect" class="form-select" required>
+            <option value="">Select Official Track...</option>
+            <option value="Healthcare AI">Healthcare AI</option>
+            <option value="FinTech AI">FinTech AI</option>
+            <option value="Climate & Sustainability">Climate & Sustainability</option>
+            <option value="Agentic Tools">Agentic Tools</option>
+            <option value="Accessibility">Accessibility</option>
+            <option value="Open Innovation">Open Innovation</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="ideaAbstract">One-Line Idea Abstract (Optional at registration, mandatory 24h prior)</label>
+        <textarea id="ideaAbstract" class="form-textarea" rows="2" placeholder="Brief 1-sentence summary of your proposed solution..."></textarea>
+      </div>
+
+      <!-- Member Info Section -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2.5rem; margin-bottom:1rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">
+        <h3>2. Team Members (Min 2, Max 4)</h3>
+        <button type="button" id="addMemberBtn" class="btn btn-secondary" style="padding: 0.4rem 0.9rem; font-size:0.85rem;">+ Add Member</button>
+      </div>
+
+      <div id="membersContainer"></div>
+
+      <div style="margin-top: 2rem; text-align: center;">
+        <button type="submit" id="submitRegBtn" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.9rem 2.5rem; width: 100%;">
+          Submit Team Registration
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Registration Success Modal -->
+  <div id="successModal" class="modal-overlay">
+    <div class="glass-panel modal-card" style="text-align: center;">
+      <div style="font-size: 3.5rem; margin-bottom: 1rem;">🎉</div>
+      <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Registration Successful!</h2>
+      <p style="color:var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
+        Your team has been officially registered for the Innovate AI Hackathon.
+      </p>
+
+      <div style="background: rgba(99, 102, 241, 0.15); border: 1px solid var(--border-neon); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem;">
+        <span style="font-size: 0.85rem; color: var(--text-muted);">YOUR UNIQUE TEAM ID</span>
+        <h3 id="modalTeamId" style="font-size: 2rem; color: var(--text-highlight); letter-spacing: 2px;">TEAM-XXXXXX</h3>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">(Required for check-in, support, and submission)</p>
+      </div>
+
+      <div style="text-align: left; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; margin-bottom: 1.5rem; color: var(--text-muted);">
+        📌 <strong>Next Steps (Rulebook Section 2.3 & 2.4):</strong><br>
+        1. Check your email for confirmation.<br>
+        2. Team composition locks 24 hours before event start.<br>
+        3. Present student ID at on-site check-in Day 1 (7:00 AM – 8:45 AM).
+      </div>
+
+      <button id="closeModalBtn" class="btn btn-primary" style="width: 100%;">Return to Home</button>
+    </div>
+  </div>
+
+  <script src="/static/js/chatbot.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("membersContainer");
+      const addBtn = document.getElementById("addMemberBtn");
+      const form = document.getElementById("registrationForm");
+      const errorAlert = document.getElementById("errorAlert");
+      const successModal = document.getElementById("successModal");
+      const modalTeamId = document.getElementById("modalTeamId");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+
+      let memberCount = 0;
+
+      // Add default 2 members
+      addMemberCard(true); // Leader
+      addMemberCard(false); // Member 2
+
+      addBtn.addEventListener("click", () => {
+        if (memberCount < 4) {
+          addMemberCard(false);
+        } else {
+          alert("Maximum 4 members allowed per Section 2.2 of the Rulebook.");
+        }
+      });
+
+      function addMemberCard(isLeader = false) {
+        memberCount++;
+        const index = memberCount;
+        const card = document.createElement("div");
+        card.className = "glass-panel";
+        card.style.padding = "1.5rem";
+        card.style.marginBottom = "1.25rem";
+        card.style.background = "rgba(15, 23, 42, 0.6)";
+        card.dataset.memberIndex = index;
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h4 style="color:var(--text-highlight);">
+              Member #${index} ${isLeader ? '<span style="font-size:0.75rem; background:var(--primary); padding:0.2rem 0.5rem; border-radius:4px; color:#fff; margin-left:0.5rem;">Team Leader</span>' : ''}
+            </h4>
+            ${!isLeader && memberCount > 2 ? `<button type="button" class="remove-btn btn btn-secondary" style="padding:0.2rem 0.6rem; font-size:0.75rem; color:#ef4444; border-color:rgba(239,68,68,0.3);">Remove</button>` : ''}
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-input member-name" required placeholder="Full Name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input member-email" required placeholder="student@university.edu" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" class="form-input member-phone" required placeholder="+1 234 567 8900" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Institution / College *</label>
+              <input type="text" class="form-input member-inst" required placeholder="University Name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Year of Study *</label>
+              <select class="form-select member-year" required>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="Diploma">Diploma</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Age (Min 17) *</label>
+              <input type="number" class="form-input member-age" min="17" value="18" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dietary Preference *</label>
+              <select class="form-select member-diet" required>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Jain">Jain</option>
+                <option value="Gluten-free">Gluten-free</option>
+                <option value="None">None / Standard</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">T-Shirt Size *</label>
+              <select class="form-select member-size" required>
+                <option value="S">Small (S)</option>
+                <option value="M" selected>Medium (M)</option>
+                <option value="L">Large (L)</option>
+                <option value="XL">Extra Large (XL)</option>
+                <option value="XXL">Double XL (XXL)</option>
+              </select>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+
+        const removeBtn = card.querySelector(".remove-btn");
+        if (removeBtn) {
+          removeBtn.addEventListener("click", () => {
+            card.remove();
+            memberCount--;
+            updateMemberHeadings();
+          });
+        }
+      }
+
+      function updateMemberHeadings() {
+        const cards = container.querySelectorAll(".glass-panel");
+        memberCount = cards.length;
+      }
+
+      // Form Submit Event
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorAlert.style.display = "none";
+
+        const teamName = document.getElementById("teamName").value.trim();
+        const track = document.getElementById("trackSelect").value;
+        const ideaAbstract = document.getElementById("ideaAbstract").value.trim();
+
+        const cardEls = container.querySelectorAll(".glass-panel");
+        const members = [];
+
+        cardEls.forEach((card, idx) => {
+          members.push({
+            full_name: card.querySelector(".member-name").value.trim(),
+            email: card.querySelector(".member-email").value.trim(),
+            phone: card.querySelector(".member-phone").value.trim(),
+            institution: card.querySelector(".member-inst").value.trim(),
+            year_of_study: card.querySelector(".member-year").value,
+            dietary_preference: card.querySelector(".member-diet").value,
+            tshirt_size: card.querySelector(".member-size").value,
+            age: parseInt(card.querySelector(".member-age").value),
+            is_leader: idx === 0
+          });
+        });
+
+        const payload = {
+          team_name: teamName,
+          track: track,
+          idea_abstract: ideaAbstract || null,
+          members: members
+        };
+
+        try {
+          const response = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            errorAlert.innerText = result.detail || "Registration failed. Please check inputs.";
+            errorAlert.style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+
+          // Show Success Modal
+          modalTeamId.innerText = result.team_id;
+          successModal.classList.add("active");
+
+        } catch (err) {
+          errorAlert.innerText = "Network error connecting to registration API server.";
+          errorAlert.style.display = "block";
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      closeModalBtn.addEventListener("click", () => {
+        window.location.href = "/static/index.html";
+      });
+    });
+  </script>
+</body>
+</html>

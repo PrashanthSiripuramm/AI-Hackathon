@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Innovate AI Hackathon</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="/static/index.html" class="logo-container">
+      <div class="logo-badge">AI</div>
+      <span class="logo-text">INNOVATE<span class="gradient-text">AI</span> ADMIN</span>
+    </a>
+    <div>
+      <button id="logoutBtn" class="btn btn-secondary" style="display:none; padding:0.4rem 1rem; font-size:0.85rem;">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Login Modal Overlay -->
+  <div id="loginOverlay" class="modal-overlay active">
+    <div class="glass-panel modal-card" style="max-width:400px;">
+      <h2 style="font-size:1.6rem; text-align:center; margin-bottom:0.5rem;">Admin <span class="gradient-text">Portal Login</span></h2>
+      <p style="color:var(--text-muted); font-size:0.85rem; text-align:center; margin-bottom:1.5rem;">Authorized Administrators Only</p>
+
+      <div id="loginError" style="display:none; color:#fca5a5; background:rgba(239,68,68,0.15); padding:0.6rem; border-radius:4px; font-size:0.8rem; margin-bottom:1rem; text-align:center;"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" id="adminUser" class="form-input" required value="admin" placeholder="Admin username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="adminPass" class="form-input" required value="admin123" placeholder="Admin password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Sign In to Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Content -->
+  <div id="dashboardContent" class="container" style="display:none; padding-top:2rem; padding-bottom:5rem;">
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+      <div>
+        <h1 style="font-size:2.2rem;">Registration <span class="gradient-text">Management</span></h1>
+        <p style="color:var(--text-muted);">Real-time participant analytics and team rosters.</p>
+      </div>
+      <button id="exportCsvBtn" class="btn btn-primary">📥 Export Registrations CSV</button>
+    </div>
+
+    <!-- Analytics Stat Cards -->
+    <div class="grid-3" style="margin-bottom:2.5rem;">
+      <div class="glass-panel feature-card">
+        <span style="font-size:0.8rem; color:var(--text-muted);">TOTAL TEAMS REGISTERED</span>
+        <h2 id="statTotalTeams" style="font-size:2.5rem; color:var(--text-highlight); margin-top:0.25rem;">0</h2>
+      </div>
+
+      <div class="glass-panel feature-card">
+        <span style="font-size:0.8rem; color:var(--text-muted);">TOTAL PARTICIPANTS</span>
+        <h2 id="statTotalMembers" style="font-size:2.5rem; color:var(--secondary); margin-top:0.25rem;">0</h2>
+      </div>
+
+      <div class="glass-panel feature-card">
+        <span style="font-size:0.8rem; color:var(--text-muted);">TOP TRACK</span>
+        <h2 id="statTopTrack" style="font-size:1.4rem; color:var(--accent); margin-top:0.5rem;">Healthcare AI</h2>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="glass-panel" style="padding:1.25rem; margin-bottom:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+      <input type="text" id="adminSearchInput" class="form-input" placeholder="🔍 Search team name or Team ID..." style="flex:1; min-width:250px;" />
+      <select id="adminTrackFilter" class="form-select" style="width:220px;">
+        <option value="">All Tracks</option>
+        <option value="Healthcare AI">Healthcare AI</option>
+        <option value="FinTech AI">FinTech AI</option>
+        <option value="Climate & Sustainability">Climate & Sustainability</option>
+        <option value="Agentic Tools">Agentic Tools</option>
+        <option value="Accessibility">Accessibility</option>
+        <option value="Open Innovation">Open Innovation</option>
+      </select>
+    </div>
+
+    <!-- Registrations Table -->
+    <div class="glass-panel" style="overflow-x:auto; padding:1rem;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Team ID</th>
+            <th>Team Name</th>
+            <th>Track</th>
+            <th>Members</th>
+            <th>Submitted At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="teamsTableBody">
+          <tr>
+            <td colspan="6" style="text-align:center; color:var(--text-muted);">Loading team registrations...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Team Details Modal -->
+  <div id="detailsModal" class="modal-overlay">
+    <div class="glass-panel modal-card" style="max-width:650px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-glass); padding-bottom:0.5rem;">
+        <h3 id="detailTeamName" style="color:var(--text-highlight);">Team Details</h3>
+        <button id="closeDetailsBtn" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;">✖</button>
+      </div>
+
+      <div id="detailBody" style="font-size:0.9rem; line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginOverlay = document.getElementById("loginOverlay");
+      const dashboardContent = document.getElementById("dashboardContent");
+      const loginForm = document.getElementById("adminLoginForm");
+      const loginError = document.getElementById("loginError");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const exportCsvBtn = document.getElementById("exportCsvBtn");
+      const searchInput = document.getElementById("adminSearchInput");
+      const trackFilter = document.getElementById("adminTrackFilter");
+      const tableBody = document.getElementById("teamsTableBody");
+      const detailsModal = document.getElementById("detailsModal");
+      const closeDetailsBtn = document.getElementById("closeDetailsBtn");
+
+      let authToken = localStorage.getItem("admin_token");
+
+      if (authToken) {
+        showDashboard();
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.style.display = "none";
+
+        const u = document.getElementById("adminUser").value;
+        const p = document.getElementById("adminPass").value;
+
+        try {
+          const res = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: u, password: p })
+          });
+
+          const data = await res.json();
+          if (!res.ok) {
+            loginError.innerText = data.detail || "Invalid login credentials";
+            loginError.style.display = "block";
+            return;
+          }
+
+          authToken = data.access_token;
+          localStorage.setItem("admin_token", authToken);
+          showDashboard();
+
+        } catch (err) {
+          loginError.innerText = "Network error connecting to auth server.";
+          loginError.style.display = "block";
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("admin_token");
+        authToken = null;
+        loginOverlay.classList.add("active");
+        dashboardContent.style.display = "none";
+        logoutBtn.style.display = "none";
+      });
+
+      function showDashboard() {
+        loginOverlay.classList.remove("active");
+        dashboardContent.style.display = "block";
+        logoutBtn.style.display = "inline-block";
+        loadStats();
+        loadRegistrations();
+      }
+
+      async function loadStats() {
+        try {
+          const res = await fetch("/api/admin/stats", {
+            headers: { "Authorization": `Bearer ${authToken}` }
+          });
+          if (res.status === 401) { logoutBtn.click(); return; }
+          const stats = await res.json();
+
+          document.getElementById("statTotalTeams").innerText = stats.total_teams;
+          document.getElementById("statTotalMembers").innerText = stats.total_participants;
+
+          // Find top track
+          let topTrack = "None";
+          let maxCount = 0;
+          for (const [t, c] of Object.entries(stats.track_distribution)) {
+            if (c > maxCount) { maxCount = c; topTrack = t; }
+          }
+          document.getElementById("statTopTrack").innerText = topTrack;
+
+        } catch (e) {
+          console.error("Error loading stats", e);
+        }
+      }
+
+      async function loadRegistrations() {
+        const search = searchInput.value.trim();
+        const track = trackFilter.value;
+
+        let url = `/api/admin/registrations?`;
+        if (search) url += `search=${encodeURIComponent(search)}&`;
+        if (track) url += `track=${encodeURIComponent(track)}`;
+
+        try {
+          const res = await fetch(url, {
+            headers: { "Authorization": `Bearer ${authToken}` }
+          });
+          if (res.status === 401) { logoutBtn.click(); return; }
+          const data = await res.json();
+
+          if (data.teams.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No team registrations found.</td></tr>`;
+            return;
+          }
+
+          tableBody.innerHTML = "";
+          data.teams.forEach(team => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><strong style="color:var(--text-highlight);">${team.team_id}</strong></td>
+              <td>${team.team_name}</td>
+              <td><span class="citation-badge">${team.track}</span></td>
+              <td>${team.member_count} Members</td>
+              <td style="color:var(--text-muted); font-size:0.8rem;">${new Date(team.created_at).toLocaleString()}</td>
+              <td><button class="btn btn-secondary view-details-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">View Details</button></td>
+            `;
+
+            tr.querySelector(".view-details-btn").addEventListener("click", () => {
+              showTeamDetails(team);
+            });
+
+            tableBody.appendChild(tr);
+          });
+
+        } catch (e) {
+          tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#ef4444;">Error fetching registrations.</td></tr>`;
+        }
+      }
+
+      function showTeamDetails(team) {
+        document.getElementById("detailTeamName").innerText = `${team.team_name} (${team.team_id})`;
+        let html = `
+          <p><strong>Track:</strong> ${team.track}</p>
+          <p><strong>Abstract:</strong> ${team.idea_abstract || 'None provided'}</p>
+          <p><strong>Registered At:</strong> ${team.created_at}</p>
+          <h4 style="margin-top:1.25rem; margin-bottom:0.5rem; color:var(--text-highlight);">Roster (${team.members.length} Members):</h4>
+        `;
+
+        team.members.forEach((m, i) => {
+          html += `
+            <div style="background:rgba(255,255,255,0.04); padding:0.75rem; border-radius:6px; margin-bottom:0.5rem; font-size:0.85rem;">
+              <strong>Member #${i+1}: ${m.full_name}</strong> ${m.is_leader ? '(Team Leader)' : ''}<br>
+              📧 ${m.email} | 📞 ${m.phone}<br>
+              🏫 ${m.institution} (${m.year_of_study}) | Age: ${m.age}<br>
+              🍱 Diet: ${m.dietary_preference} | 👕 T-Shirt: ${m.tshirt_size}
+            </div>
+          `;
+        });
+
+        document.getElementById("detailBody").innerHTML = html;
+        detailsModal.classList.add("active");
+      }
+
+      closeDetailsBtn.addEventListener("click", () => {
+        detailsModal.classList.remove("active");
+      });
+
+      exportCsvBtn.addEventListener("click", () => {
+        window.open(`/api/admin/export?token=${authToken}`, '_blank');
+      });
+
+      searchInput.addEventListener("input", loadRegistrations);
+      trackFilter.addEventListener("change", loadRegistrations);
+    });
+  </script>
+</body>
+</html>

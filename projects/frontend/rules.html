@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Rules & Regulations | Innovate AI Hackathon</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="/static/index.html" class="logo-container">
+      <div class="logo-badge">AI</div>
+      <span class="logo-text">INNOVATE<span class="gradient-text">AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/static/index.html" class="nav-link">Home</a></li>
+      <li><a href="/static/rules.html" class="nav-link active">Rules & Regulations</a></li>
+      <li><a href="/static/register.html" class="nav-link">Registration</a></li>
+      <li><a href="/static/admin.html" class="nav-link" style="color:var(--text-highlight);">Admin Login</a></li>
+    </ul>
+    <a href="/static/register.html" class="btn btn-primary">Register Team</a>
+  </nav>
+
+  <div class="container" style="padding-top: 3rem; padding-bottom: 5rem;">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <h1 class="hero-title" style="font-size:2.8rem;">Official Event <span class="gradient-text">Rulebook</span></h1>
+      <p style="color:var(--text-muted); max-width:650px; margin:0 auto;">
+        Full rulebook breakdown from Official Handbook v1.0. Search or filter by topic.
+      </p>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 2.5rem;">
+      <div class="form-group" style="margin-bottom: 1rem;">
+        <input type="text" id="ruleSearchInput" class="form-input" placeholder="🔍 Search rules by keyword (e.g. team size, food, ai tools, refund, github)..." />
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="categoryFilterGroup">
+        <button class="btn btn-primary filter-btn active" data-cat="all" style="padding:0.4rem 1rem; font-size:0.8rem;">All Categories</button>
+        <button class="btn btn-secondary filter-btn" data-cat="eligibility" style="padding:0.4rem 1rem; font-size:0.8rem;">Eligibility</button>
+        <button class="btn btn-secondary filter-btn" data-cat="team" style="padding:0.4rem 1rem; font-size:0.8rem;">Team Rules</button>
+        <button class="btn btn-secondary filter-btn" data-cat="tools" style="padding:0.4rem 1rem; font-size:0.8rem;">AI & Tools</button>
+        <button class="btn btn-secondary filter-btn" data-cat="submission" style="padding:0.4rem 1rem; font-size:0.8rem;">Submission</button>
+        <button class="btn btn-secondary filter-btn" data-cat="judging" style="padding:0.4rem 1rem; font-size:0.8rem;">Judging</button>
+        <button class="btn btn-secondary filter-btn" data-cat="logistics" style="padding:0.4rem 1rem; font-size:0.8rem;">Logistics & Stay</button>
+        <button class="btn btn-secondary filter-btn" data-cat="conduct" style="padding:0.4rem 1rem; font-size:0.8rem;">Code of Conduct</button>
+      </div>
+    </div>
+
+    <!-- Rules Grid Container -->
+    <div id="rulesGrid" class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
+      
+      <!-- Eligibility Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="eligibility">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 2.1</span>
+        <h3>Student Eligibility & Age</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          Participants must be currently enrolled students (undergraduate, postgraduate, or diploma) at a recognized institution. Minimum age is 17. Participants under 18 must submit a signed parental consent form before check-in. Valid student ID required.
+        </p>
+      </div>
+
+      <!-- Team Size Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="team">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 2.2</span>
+        <h3>Team Size Restrictions (2 to 4 Members)</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          Teams must contain 2 to 4 members. Solo participation is strictly forbidden. Cross-college and cross-city teams are allowed. Team composition locks 24 hours prior to the event.
+        </p>
+      </div>
+
+      <!-- AI Tools Policy Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="tools">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 3.4</span>
+        <h3>Responsible Use of AI Tools</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          AI assistants like ChatGPT, Claude, and GitHub Copilot are explicitly permitted and encouraged! However, teams must build application logic during the event and explain all code during judging.
+        </p>
+      </div>
+
+      <!-- Banned Activities Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="tools">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 3.3</span>
+        <h3>Prohibited Pre-Built Code & Plagiarism</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          Submitting projects built prior to hackathon start time is prohibited (fresh framework templates allowed). Plagiarism or replaying pre-recorded demos as live outputs will lead to immediate disqualification.
+        </p>
+      </div>
+
+      <!-- Submission Rules Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="submission">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 3.6</span>
+        <h3>GitHub Submission Package</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          All code must be pushed to a public/organizer GitHub repo before deadline. Submission package: source code, setup README, 2-3 min video demo, and max 10 slides deck. Late submissions NOT accepted under any circumstances.
+        </p>
+      </div>
+
+      <!-- Judging Process Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="judging">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 4.1 & 4.2</span>
+        <h3>3-Round Judging & Rubric</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          Round 1 (Mentor screening), Round 2 (Preliminary scoring), Round 3 (Finals live 5-min demo + 3-min Q&A). Rubric: Innovation (25%), Technical (25%), Impact (20%), UX (15%), Presentation (15%). Appeals allowed within 1 hour of results.
+        </p>
+      </div>
+
+      <!-- Food & Hospitality Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="logistics">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 5.3</span>
+        <h3>36-Hour Meals & Beverages</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          All meals provided (Dinner Day 1, midnight snacks, Breakfast, Lunch, Dinner Day 2, continuous tea/coffee & water). Dietary options (vegetarian, vegan, Jain, gluten-free) collected during registration.
+        </p>
+      </div>
+
+      <!-- Accommodation Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="logistics">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 5.4</span>
+        <h3>Dormitory Accommodation</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          Dormitory-style gender-segregated accommodation available for outstation participants who request it at registration. Quiet nap zones set up at venue for overnight rests.
+        </p>
+      </div>
+
+      <!-- Code of Conduct Card -->
+      <div class="glass-panel feature-card rule-item" data-cat="conduct">
+        <span class="citation-badge" style="margin-bottom:0.75rem;">Section 3.5</span>
+        <h3>Zero-Tolerance Harassment Policy</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.5rem;">
+          Operates under strict zero-tolerance harassment policy. Expulsion without refund for violations. Confidential complaint digital forms and 24/7 Help Desk available.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/static/js/chatbot.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("ruleSearchInput");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const ruleItems = document.querySelectorAll(".rule-item");
+
+      let currentCat = "all";
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => {
+            b.classList.remove("btn-primary", "active");
+            b.classList.add("btn-secondary");
+          });
+          btn.classList.remove("btn-secondary");
+          btn.classList.add("btn-primary", "active");
+          currentCat = btn.getAttribute("data-cat");
+          filterRules();
+        });
+      });
+
+      searchInput.addEventListener("input", filterRules);
+
+      function filterRules() {
+        const query = searchInput.value.toLowerCase().trim();
+        ruleItems.forEach(item => {
+          const text = item.textContent.toLowerCase();
+          const cat = item.getAttribute("data-cat");
+
+          const matchesCat = (currentCat === "all" || cat === currentCat);
+          const matchesSearch = (!query || text.includes(query));
+
+          if (matchesCat && matchesSearch) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
